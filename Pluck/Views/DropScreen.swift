@@ -105,7 +105,7 @@ struct DropScreen: View {
         .foregroundStyle(.primary.opacity(0.85))
         .padding(.horizontal, 16)
         .frame(height: 36)
-        .glassEffect(.regular, in: .capsule)
+        .floatingGlass(in: .capsule)
     }
 
     private var destinationTitle: String {

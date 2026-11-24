@@ -387,13 +387,21 @@ private struct VideoCanvas: View {
         }
         .contentShape(Rectangle())
         .contextMenu {
-            Button("Copy Frame") {
-                model.copyCurrentFrame()
+            Button(SaveDestination.saveFrameTitle(forRawValue: saveDestination)) {
+                model.captureCurrentFrame()
             }
             .disabled(model.isCapturing)
 
-            Button(SaveDestination.saveFrameTitle(forRawValue: saveDestination)) {
-                model.captureCurrentFrame()
+            Divider()
+
+            Button("Show Video in Finder") {
+                model.showVideoInFinder()
+            }
+
+            Divider()
+
+            Button("Copy Frame") {
+                model.copyCurrentFrame()
             }
             .disabled(model.isCapturing)
 
@@ -404,12 +412,6 @@ private struct VideoCanvas: View {
                 set: { model.setSafeZone($0) }
             ))
             .disabled(!model.supportsSafeZone)
-
-            Divider()
-
-            Button("Show Video in Finder") {
-                model.showVideoInFinder()
-            }
         }
     }
 }

@@ -47,13 +47,13 @@ Pluck uses only Apple frameworks: SwiftUI, AppKit, AVFoundation, AppIntents, and
 | --- | --- |
 | Open video | <kbd>⌘O</kbd> |
 | Play / pause | <kbd>Space</kbd> |
-| Shuttle backward (repeat for 2×, 4×, 8×) | <kbd>J</kbd> |
+| Play backward (repeat for 2×, 4×, 8×) | <kbd>J</kbd> |
 | Pause | <kbd>K</kbd> |
-| Shuttle forward (repeat for 2×, 4×, 8×) | <kbd>L</kbd> |
+| Play forward (repeat for 2×, 4×, 8×) | <kbd>L</kbd> |
 | Previous frame | <kbd>←</kbd>, <kbd>,</kbd>, or hold <kbd>K</kbd> and tap <kbd>J</kbd> |
 | Next frame | <kbd>→</kbd>, <kbd>.</kbd>, or hold <kbd>K</kbd> and tap <kbd>L</kbd> |
 | Jump back / forward 5 seconds | <kbd>⇧←</kbd> / <kbd>⇧→</kbd> |
-| Go to start / end | <kbd>Home</kbd> / <kbd>End</kbd> |
+| Go to beginning / end | <kbd>Home</kbd> / <kbd>End</kbd> |
 | Save frame | <kbd>⌘S</kbd> |
 | Copy frame | <kbd>⌘C</kbd> |
 | Show video in Finder | <kbd>⇧⌘R</kbd> |

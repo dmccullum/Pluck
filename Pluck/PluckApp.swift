@@ -236,26 +236,6 @@ private struct VideoDocumentCommands: Commands {
 
             Divider()
 
-            Button("Shuttle Reverse") {
-                actions?.shuttleBackward()
-            }
-            .keyboardShortcut("j", modifiers: [])
-            .disabled(actions?.hasVideo != true)
-
-            Button("Pause") {
-                actions?.pausePlayback()
-            }
-            .keyboardShortcut("k", modifiers: [])
-            .disabled(actions?.hasVideo != true)
-
-            Button("Shuttle Forward") {
-                actions?.shuttleForward()
-            }
-            .keyboardShortcut("l", modifiers: [])
-            .disabled(actions?.hasVideo != true)
-
-            Divider()
-
             Button("Previous Frame") {
                 actions?.previousFrame()
             }
@@ -267,8 +247,6 @@ private struct VideoDocumentCommands: Commands {
             }
             .keyboardShortcut(.rightArrow, modifiers: [])
             .disabled(actions?.hasVideo != true)
-
-            Divider()
 
             Button("Back 5 Seconds") {
                 actions?.jumpBackward()
@@ -282,7 +260,29 @@ private struct VideoDocumentCommands: Commands {
             .keyboardShortcut(.rightArrow, modifiers: .shift)
             .disabled(actions?.hasVideo != true)
 
-            Button("Go to Start") {
+            Divider()
+
+            Button("Play Backward") {
+                actions?.shuttleBackward()
+            }
+            .keyboardShortcut("j", modifiers: [])
+            .disabled(actions?.hasVideo != true)
+
+            Button("Pause") {
+                actions?.pausePlayback()
+            }
+            .keyboardShortcut("k", modifiers: [])
+            .disabled(actions?.hasVideo != true)
+
+            Button("Play Forward") {
+                actions?.shuttleForward()
+            }
+            .keyboardShortcut("l", modifiers: [])
+            .disabled(actions?.hasVideo != true)
+
+            Divider()
+
+            Button("Go to Beginning") {
                 actions?.goToStart()
             }
             .keyboardShortcut(.home, modifiers: [])

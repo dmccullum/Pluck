@@ -133,7 +133,7 @@ struct Scrubber: View {
         .padding(.bottom, 1)
         .frame(width: previewWidth)
         .containerShape(.rect(cornerRadius: 13))
-        .glassEffect(.regular.tint(.black.opacity(0.35)), in: .rect(cornerRadius: 13))
+        .floatingGlass(in: .rect(cornerRadius: 13), tint: .black.opacity(0.35), fallback: .darkStage)
         .allowsHitTesting(false)
     }
 
