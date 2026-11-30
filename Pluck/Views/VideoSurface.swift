@@ -4,10 +4,12 @@ import SwiftUI
 
 struct VideoSurface: NSViewRepresentable {
     let player: AVPlayer
+    var onViewCreated: ((NSView) -> Void)?
 
     func makeNSView(context: Context) -> PlayerLayerView {
         let view = PlayerLayerView()
         view.player = player
+        onViewCreated?(view)
         return view
     }
 

@@ -54,6 +54,8 @@ final class VideoPlayerModel {
     @ObservationIgnored var documentOpener: ((URL) -> Void)?
     /// The window this model plays in, for attaching open and save panels as sheets.
     @ObservationIgnored weak var window: NSWindow?
+    /// The view showing the video, which the share picker anchors to.
+    @ObservationIgnored weak var playerView: NSView?
 
     /// Safe zone guides are designed for 9:16 video, so they're only offered for that (with a little tolerance for odd pixel sizes).
     var supportsSafeZone: Bool { hasVideo && abs(videoAspectRatio - 9.0 / 16.0) < 0.01 }
@@ -424,13 +426,6 @@ final class VideoPlayerModel {
         seek(to: currentTime + (Double(count) * frameDuration))
     }
 
-    func seekBy(_ seconds: Double) {
-        guard player != nil else { return }
-        navigationCount += 1
-        stopPlayback()
-        seek(to: currentTime + seconds)
-    }
-
     func seekToStart() {
         guard player != nil else { return }
         navigationCount += 1
@@ -538,6 +533,10 @@ final class VideoPlayerModel {
         processCurrentFrame(for: .copy)
     }
 
+    func shareCurrentFrame() {
+        processCurrentFrame(for: .share)
+    }
+
     private func processCurrentFrame(for operation: FrameOperation) {
         guard frameOperation == nil, asset != nil, let videoURL else { return }
 
@@ -574,17 +573,33 @@ final class VideoPlayerModel {
                     try self.copy(image: capturedImage)
                     self.celebrate(operation, thumbnail: thumbnail)
                     self.status = StatusMessage("Copied to clipboard", leading: .image(Image(systemName: "doc.on.clipboard")))
+                case .share:
+                    self.share(image: capturedImage)
                 }
                 self.frameOperation = nil
             } catch {
                 guard let self else { return }
                 self.frameOperation = nil
                 self.alert = PlayerAlert(
-                    title: operation == .copy ? "Couldn’t Copy Frame" : "Couldn’t Save Frame",
+                    title: {
+                        switch operation {
+                        case .save: "Couldn’t Save Frame"
+                        case .copy: "Couldn’t Copy Frame"
+                        case .share: "Couldn’t Share Frame"
+                        }
+                    }(),
                     message: error.localizedDescription
                 )
             }
         }
+    }
+
+    /// Shows the system share picker for the frame, anchored to the video.
+    private func share(image: CGImage) {
+        guard let anchor = playerView ?? window?.contentView else { return }
+        let shareImage = NSImage(cgImage: image, size: NSSize(width: image.width, height: image.height))
+        let picker = NSSharingServicePicker(items: [shareImage])
+        picker.show(relativeTo: anchor.bounds, of: anchor, preferredEdge: .minY)
     }
 
     private func copy(image: CGImage) throws {
@@ -665,6 +680,7 @@ final class VideoPlayerModel {
 enum FrameOperation {
     case save
     case copy
+    case share
 }
 
 /// An error alert, titled with what failed.

@@ -15,7 +15,7 @@
 ## Features
 
 - Step one source frame at a time with the arrow keys, comma and period, or K+J / K+L.
-- Save the current frame with <kbd>⌘S</kbd> or copy it with <kbd>⌘C</kbd>. Formats: PNG, JPEG, HEIC, TIFF.
+- Save the current frame with <kbd>⌘S</kbd>, copy it with <kbd>⌘C</kbd>, or send it through the system share picker with Share Frame… (Edit menu and the video's context menu). Formats: PNG, JPEG, HEIC, TIFF.
 - Hover over the timeline to preview the frame under the pointer.
 - Show Instagram Reels or Meta ads safe zone guides on 9:16 videos from View › Safe Zone, the safe zone button, or the video's context menu, and optionally include them in saved and copied frames.
 - The title bar and controls fade out after a few seconds without pointer movement. The window resizes to the video's aspect ratio.
@@ -52,7 +52,7 @@ Pluck uses only Apple frameworks: SwiftUI, AppKit, AVFoundation, AppIntents, and
 | Play forward (repeat for 2×, 4×, 8×) | <kbd>L</kbd> |
 | Previous frame | <kbd>←</kbd>, <kbd>,</kbd>, or hold <kbd>K</kbd> and tap <kbd>J</kbd> |
 | Next frame | <kbd>→</kbd>, <kbd>.</kbd>, or hold <kbd>K</kbd> and tap <kbd>L</kbd> |
-| Jump back / forward 5 seconds | <kbd>⇧←</kbd> / <kbd>⇧→</kbd> |
+| Jump back / forward 10 frames | <kbd>⇧←</kbd> / <kbd>⇧→</kbd> |
 | Go to beginning / end | <kbd>Home</kbd> / <kbd>End</kbd> |
 | Save frame | <kbd>⌘S</kbd> |
 | Copy frame | <kbd>⌘C</kbd> |

@@ -373,7 +373,7 @@ private struct VideoCanvas: View {
             let canvasSize = fittedCanvasSize(aspectRatio: model.videoAspectRatio, in: proxy.size)
 
             ZStack {
-                VideoSurface(player: player)
+                VideoSurface(player: player) { model.playerView = $0 }
 
                 if model.activeSafeZone != .off {
                     SafeZoneGuide(zone: model.activeSafeZone)
@@ -402,6 +402,11 @@ private struct VideoCanvas: View {
 
             Button("Copy Frame") {
                 model.copyCurrentFrame()
+            }
+            .disabled(model.isCapturing)
+
+            Button("Share Frame…") {
+                model.shareCurrentFrame()
             }
             .disabled(model.isCapturing)
 

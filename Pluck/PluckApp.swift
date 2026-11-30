@@ -96,14 +96,15 @@ private struct VideoDocumentWindow: View {
             openURL: model.requestOpen(url:),
             captureFrame: model.captureCurrentFrame,
             copyFrame: model.copyCurrentFrame,
+            shareFrame: model.shareCurrentFrame,
             togglePlayback: model.togglePlayback,
             shuttleBackward: model.shuttleBackward,
             pausePlayback: model.stopPlayback,
             shuttleForward: model.shuttleForward,
             previousFrame: { model.stepFrame(by: -1) },
             nextFrame: { model.stepFrame(by: 1) },
-            jumpBackward: { model.seekBy(-5) },
-            jumpForward: { model.seekBy(5) },
+            jumpBackward: { model.stepFrame(by: -10) },
+            jumpForward: { model.stepFrame(by: 10) },
             goToStart: model.seekToStart,
             goToEnd: model.seekToEnd,
             showInFinder: model.showVideoInFinder,
@@ -123,6 +124,7 @@ private struct VideoDocumentActions {
     let openURL: (URL) -> Void
     let captureFrame: () -> Void
     let copyFrame: () -> Void
+    let shareFrame: () -> Void
     let togglePlayback: () -> Void
     let shuttleBackward: () -> Void
     let pausePlayback: () -> Void
@@ -200,6 +202,11 @@ private struct VideoDocumentCommands: Commands {
             }
             .keyboardShortcut("c", modifiers: .command)
             .disabled(actions?.hasVideo != true || actions?.isCapturing == true)
+
+            Button("Share Frame…") {
+                actions?.shareFrame()
+            }
+            .disabled(actions?.hasVideo != true || actions?.isCapturing == true)
         }
 
         CommandGroup(before: .toolbar) {
@@ -248,13 +255,13 @@ private struct VideoDocumentCommands: Commands {
             .keyboardShortcut(.rightArrow, modifiers: [])
             .disabled(actions?.hasVideo != true)
 
-            Button("Back 5 Seconds") {
+            Button("Back 10 Frames") {
                 actions?.jumpBackward()
             }
             .keyboardShortcut(.leftArrow, modifiers: .shift)
             .disabled(actions?.hasVideo != true)
 
-            Button("Forward 5 Seconds") {
+            Button("Forward 10 Frames") {
                 actions?.jumpForward()
             }
             .keyboardShortcut(.rightArrow, modifiers: .shift)
