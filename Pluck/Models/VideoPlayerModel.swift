@@ -574,7 +574,7 @@ final class VideoPlayerModel {
                     self.celebrate(operation, thumbnail: thumbnail)
                     self.status = StatusMessage("Copied to clipboard", leading: .image(Image(systemName: "doc.on.clipboard")))
                 case .share:
-                    self.share(image: capturedImage)
+                    self.share(image: capturedImage, videoURL: videoURL, seconds: captureSeconds)
                 }
                 self.frameOperation = nil
             } catch {
@@ -594,12 +594,22 @@ final class VideoPlayerModel {
         }
     }
 
-    /// Shows the system share picker for the frame, anchored to the video.
-    private func share(image: CGImage) {
+    /// The share picker on screen; it holds the frame until a service takes it.
+    @ObservationIgnored private var sharePicker: FrameSharePicker?
+
+    /// Shows the system share picker for the frame, anchored to the video. Services receive an image
+    /// file named like Save Frame… names it, in the capture format.
+    private func share(image: CGImage, videoURL: URL, seconds: Double) {
         guard let anchor = playerView ?? window?.contentView else { return }
-        let shareImage = NSImage(cgImage: image, size: NSSize(width: image.width, height: image.height))
-        let picker = NSSharingServicePicker(items: [shareImage])
-        picker.show(relativeTo: anchor.bounds, of: anchor, preferredEdge: .minY)
+        let defaults = UserDefaults.standard
+        let format = CaptureFormat(rawValue: defaults.string(forKey: PreferenceKey.captureFormat) ?? "png") ?? .png
+        let quality = defaults.object(forKey: PreferenceKey.jpegQuality) as? Double ?? 0.9
+        let filename = CaptureFileName.make(videoURL: videoURL, seconds: seconds, extension: format.fileExtension)
+        let picker = FrameSharePicker(image: image, filename: filename, format: format, quality: quality) { [weak self] finished in
+            if self?.sharePicker === finished { self?.sharePicker = nil }
+        }
+        sharePicker = picker
+        picker.show(relativeTo: anchor.bounds, of: anchor)
     }
 
     private func copy(image: CGImage) throws {
@@ -708,5 +718,48 @@ private enum PlayerError: LocalizedError {
         case .noVideoTrack: "The file has no video track."
         case .couldNotCopy: "The clipboard did not accept the image."
         }
+    }
+}
+
+/// The standard share picker for a captured frame. The frame is written to a file in its own
+/// temporary folder only when a service asks for it, so the file carries the capture name.
+final class FrameSharePicker: NSObject, NSSharingServicePickerDelegate {
+    private let picker: NSSharingServicePicker
+    private let onFinish: (FrameSharePicker) -> Void
+
+    init(image: CGImage, filename: String, format: CaptureFormat, quality: Double, onFinish: @escaping (FrameSharePicker) -> Void) {
+        let name = (filename as NSString).deletingPathExtension
+        let provider = NSItemProvider()
+        provider.suggestedName = name
+        provider.registerFileRepresentation(forTypeIdentifier: format.contentType.identifier, fileOptions: [], visibility: .all) { completion in
+            let progress = Progress(totalUnitCount: 1)
+            Task {
+                defer { progress.completedUnitCount = 1 }
+                do {
+                    let folder = FileManager.default.temporaryDirectory
+                        .appending(path: "Pluck Shares").appending(path: UUID().uuidString)
+                    try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+                    let file = folder.appending(path: filename)
+                    try await FrameRenderer.write(image, format: format, quality: quality, to: file)
+                    completion(file, false, nil)
+                } catch {
+                    completion(nil, false, error)
+                }
+            }
+            return progress
+        }
+        let icon = NSImage(systemSymbolName: "photo", accessibilityDescription: nil)
+        picker = NSSharingServicePicker(items: [NSPreviewRepresentingActivityItem(item: provider, title: name, image: nil, icon: icon)])
+        self.onFinish = onFinish
+        super.init()
+        picker.delegate = self
+    }
+
+    func show(relativeTo rect: CGRect, of view: NSView) {
+        picker.show(relativeTo: rect, of: view, preferredEdge: .minY)
+    }
+
+    func sharingServicePicker(_ sharingServicePicker: NSSharingServicePicker, didChoose service: NSSharingService?) {
+        onFinish(self)
     }
 }
