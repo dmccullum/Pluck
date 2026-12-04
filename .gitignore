@@ -8,3 +8,6 @@ DerivedData/
 # Xcode per-user state
 xcuserdata/
 *.xcuserstate
+
+# Release output
+dist/
