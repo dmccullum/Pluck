@@ -24,6 +24,7 @@
 		A1000000000000000000000E /* Scrubber.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000011 /* Scrubber.swift */; };
 		A1000000000000000000000F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000009 /* Assets.xcassets */; };
 		A10000000000000000000012 /* DMKit in Frameworks */ = {isa = PBXBuildFile; productRef = AC0000000000000000000001 /* DMKit */; };
+		8D481A3C9329586BF90622F7 /* DMUpdates in Frameworks */ = {isa = PBXBuildFile; productRef = B15D098030DACE65A320D10C /* DMUpdates */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -54,6 +55,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				A10000000000000000000012 /* DMKit in Frameworks */,
+				8D481A3C9329586BF90622F7 /* DMUpdates in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -143,6 +145,7 @@
 			name = Pluck;
 			packageProductDependencies = (
 				AC0000000000000000000001 /* DMKit */,
+				B15D098030DACE65A320D10C /* DMUpdates */,
 			);
 			productName = Pluck;
 			productReference = A2000000000000000000000C /* Pluck.app */;
@@ -320,7 +323,7 @@
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Pluck/Resources/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.0.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.danielmccullum.Pluck;
 				PRODUCT_NAME = Pluck;
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -346,7 +349,7 @@
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Pluck/Resources/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.0.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.danielmccullum.Pluck;
 				PRODUCT_NAME = Pluck;
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -385,7 +388,7 @@
 			repositoryURL = "https://github.com/dmccullum/DMKit.git";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 1.0.0;
+				minimumVersion = 1.1.0;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */
@@ -394,6 +397,10 @@
 		AC0000000000000000000001 /* DMKit */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = DMKit;
+		};
+		B15D098030DACE65A320D10C /* DMUpdates */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = DMUpdates;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

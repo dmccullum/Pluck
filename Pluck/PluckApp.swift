@@ -1,4 +1,5 @@
 import DMKit
+import DMUpdates
 import SwiftUI
 
 @main
@@ -12,6 +13,7 @@ struct PluckApp: App {
         .windowResizability(.contentMinSize)
         .commands {
             AboutCommands()
+            UpdateCommands()
             VideoDocumentCommands()
             FamilyHelpCommands(
                 help: URL(string: "https://github.com/dmccullum/Pluck#readme")!,

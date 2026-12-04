@@ -48,5 +48,21 @@
 	<string>Copyright © 2026 Daniel McCullum. Licensed under GPL-3.0.</string>
 	<key>NSSupportsAutomaticGraphicsSwitching</key>
 	<true/>
+	<key>SUFeedURL</key>
+	<string>https://apps.danielm.cc/pluck/appcast.xml</string>
+	<key>SUPublicEDKey</key>
+	<string>mDS+2N2Uy9im/721sIJ8aPTsTdQ5QmMxefi8pzZjaT4=</string>
+	<key>SUEnableAutomaticChecks</key>
+	<true/>
+	<key>SUScheduledCheckInterval</key>
+	<integer>86400</integer>
+	<key>SUAllowsAutomaticUpdates</key>
+	<true/>
+	<key>SUAutomaticallyUpdate</key>
+	<false/>
+	<key>SUEnableInstallerLauncherService</key>
+	<true/>
+	<key>SUEnableDownloaderService</key>
+	<true/>
 </dict>
 </plist>
